@@ -813,6 +813,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <button class="slider-nav-btn" onclick="goClimate(Math.min(climateIdx+1,4))">‹</button>
       </div>
     </div>
+    <p class="step-desc" style="padding:12px 20px 0;margin:0">🌦️ שווה להתעדכן במזג האוויר לפני שקובעים תאריכים — <b>מזרחניק</b> מרכזים את כל המידע למזרח, ו<b>גרינגו</b> את כל המידע לדרום אמריקה.</p>
+    <div class="step-btns">
+      <a href="https://mizrahnik.co.il/guide/weather/#g-%D7%A2%D7%95%D7%A0%D7%95%D7%AA-%D7%95%D7%9E%D7%96%D7%92-%D7%90%D7%95%D7%95%D7%99%D7%A8-%D7%91%D7%9E%D7%96%D7%A8%D7%97-%D7%9C%D7%A4%D7%99-%D7%9E%D7%93%D7%99%D7%A0%D7%94" target="_blank" rel="noopener" class="step-btn">🌏 מזג אוויר במזרח — מזרחניק</a>
+      <a href="https://gringo.co.il/" target="_blank" rel="noopener" class="step-btn">🌎 דרום אמריקה — גרינגו</a>
+    </div>
     <div class="step-check-row">
       <input type="checkbox" id="chk2" onchange="markDone(this,2)">
       <label for="chk2">בחרתי יבשת ויעדים ובדקתי את מזג האוויר ✓</label>
@@ -1086,7 +1091,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="step-title">🛂 דרישות ויזה</div>
     </div>
     <div class="step-body">
-      <p class="step-desc">בחרו דרכון ויעד וגלו מיד אם צריך ויזה. <strong>המידע מתעדכן מפעם לפעם — כדאי תמיד לבדוק גם מול הגורמים הרשמיים לפני הטיסה.</strong></p>
+      <p class="step-desc">בחרו דרכון ויעד וגלו מיד אם צריך ויזה. <strong>המידע מתעדכן מפעם לפעם — כדאי תמיד לבדוק גם <a href="https://eastvisa.co.il/" target="_blank" rel="noopener" style="color:#F97316;text-decoration:underline">מול הגורמים הרשמיים</a> לפני הטיסה.</strong></p>
 
       <div class="vcalc">
         <div class="vcalc-row">
@@ -1912,7 +1917,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="step-header">
       <div class="step-num">19</div>
-      <div class="step-title">🎯 המטרות שלי לטיול</div>
+      <div class="step-title">🎯 המטרות שלי לטיול <span style="font-size:12px;font-weight:700;color:#64748B;background:#F1F5F9;border-radius:50px;padding:2px 10px;vertical-align:middle">לא חובה</span></div>
     </div>
     <div class="step-body">
       <p class="step-desc">כמה דקות של כתיבה לפני שיוצאים — המטרות שלכם ומכתב קצר לעצמכם.</p>
@@ -1931,14 +1936,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="tg-block tg-highlight">
         <p class="tg-hint" style="margin:0 0 8px">נשלח לכם את המטרות והמכתב למייל, כדי שתוכלו לקרוא אותם בסוף הטיול — <b>מומלץ בחום!</b></p>
-        <button type="button" class="tg-btn" style="width:100%" onclick="tgAddToOrder()">📧 שלחו אליי למייל <span class="tg-badge">חינם</span></button>
+        <button type="button" class="tg-btn" style="width:100%" onclick="tgAddToOrder()">🛒 לשליחה במייל — הוסיפו לסל <span class="tg-badge">חינם</span></button>
         <div class="tg-hint tg-cart-status" style="margin:6px 0 0"></div>
       </div>
 
       <div class="tg-block tg-highlight">
         <div class="tg-q">🔁 רוצים שנזכיר לכם את המטרות באמצע הטיול?</div>
         <p class="tg-hint">כדי לוודא שאתם מוציאים מהטיול הכי טוב שאפשר — פעם בחודש נשלח לכם למייל את המטרות שכתבתם, ומקום לכמה דקות של כתיבה חופשית.</p>
-        <button type="button" class="tg-btn" style="width:100%" onclick="tgAddReminders()">📅 לתזכורת חודשית במייל — לחצו כאן <span class="tg-badge">חינם</span></button>
+        <button type="button" class="tg-btn" style="width:100%" onclick="tgAddReminders()">📅 לתזכורת חודשית במייל — הוסיפו לסל <span class="tg-badge">חינם</span></button>
         <div class="tg-hint tg-cart-status" id="tg-remind-status" style="margin:6px 0 0"></div>
         <p class="tg-hint" style="margin:8px 0 0">התזכורות מתחילות מתאריך הטיסה שבהזמנה ונעצרות אוטומטית בסוף הטיול. בכל מייל יש קישור להפסקה.</p>
       </div>
