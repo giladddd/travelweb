@@ -365,7 +365,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .vf { color: #16A34A; font-weight: 700; }
     .ve { color: #B45309; font-weight: 700; }
     .vr { color: #DC2626; font-weight: 700; }
-    .vcalc{background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:14px;padding:14px;margin:10px 0 14px}.vcalc-row{display:flex;gap:10px;flex-wrap:wrap}.vcalc-row label{flex:1;min-width:150px;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:800;color:#0F172B}.vcalc-row select{padding:10px;border:1.5px solid #CBD5E1;border-radius:10px;font-size:15px;font-family:inherit;background:#fff}.vcalc-result{margin-top:12px;padding:14px;border-radius:12px;background:#fff;border:1.5px solid #E2E8F0;font-size:16px;font-weight:800;color:#0F172B;line-height:1.5}.vcalc-result a{display:inline-block;margin-top:10px;background:#F97316;color:#fff;padding:9px 16px;border-radius:999px;text-decoration:none;font-size:14px}.vall{margin-top:6px}.vall summary{cursor:pointer;font-weight:800;color:#F97316;padding:8px 0;font-size:14px}
+    .vcalc{background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:14px;padding:14px;margin:10px 0 14px}.vcalc-row{display:flex;gap:10px;flex-wrap:wrap}.vcalc-row label{flex:1;min-width:150px;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:800;color:#0F172B}.vcalc-row select{padding:10px;border:1.5px solid #CBD5E1;border-radius:10px;font-size:15px;font-family:inherit;background:#fff}.vcalc-result{margin-top:12px;padding:14px;border-radius:12px;background:#fff;border:1.5px solid #E2E8F0;font-size:16px;font-weight:800;color:#0F172B;line-height:1.5}.vcalc-result a{display:inline-block;margin-top:10px;background:#F97316;color:#fff;padding:9px 16px;border-radius:999px;text-decoration:none;font-size:14px}.vregions-title{font-size:14px;font-weight:800;color:#0F172B;margin:4px 0 8px}.vregions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.vregions::-webkit-scrollbar{display:none}.vreg{flex:0 0 auto;white-space:nowrap;border:1.5px solid #FDBA74;background:#fff;border-radius:50px;padding:7px 11px;font-family:inherit;font-size:13px;font-weight:700;color:#C2410C;cursor:pointer}.vreg.on{background:#F97316;border-color:#F97316;color:#fff}.vreg-arr{display:inline-block;transition:transform .2s}.vreg.on .vreg-arr{transform:rotate(180deg)}#vall-wrap .visa-passport-tabs{display:none}#vall-wrap .visa-slider{display:block;overflow:visible;cursor:auto}#vall-wrap .visa-slide{display:none;margin-bottom:14px}#vall-wrap .visa-slide.show{display:block}#vall-wrap .slider-nav{display:none!important}.vall{margin-top:6px}.vall summary{cursor:pointer;font-weight:800;color:#F97316;padding:8px 0;font-size:14px}
+    .gear-imp{display:inline-block;background:#16A34A;color:#fff;font-size:11px;font-weight:800;padding:1px 8px;border-radius:50px;margin-right:6px;vertical-align:middle}
     .visaway-box { background: #FFF7ED; border: 1.5px solid #FDBA74; border-radius: 12px; padding: 14px 16px; margin-top: 16px; font-size: 14px; color: #0F172B; line-height: 1.6; }
     .visaway-box strong { color: #F97316; }
 
@@ -944,136 +945,86 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="cc-card-header cc-blue">PassportCard Pay</div>
           <div class="cc-stats">
             <div class="cc-stat"><span class="cc-stat-label">💳 דמי כרטיס</span><span class="cc-stat-val green">0₪</span></div>
-            <div class="cc-stat"><span class="cc-stat-label">🌍 עמלת סליקה</span><span class="cc-stat-val green">0%</span></div>
-            <div class="cc-stat"><span class="cc-stat-label">🏧 עמלת משיכה</span><span class="cc-stat-val green">0%</span></div>
+            <div class="cc-stat"><span class="cc-stat-label">🌍 עמלת המרה (סליקה)</span><span class="cc-stat-val green">0%</span></div>
+            <div class="cc-stat"><span class="cc-stat-label">🏧 עמלת משיכה</span><span class="cc-stat-val orange">2.5%</span></div>
           </div>
           <div class="cc-pros">
             <div class="cc-section-title">✅ יתרונות</div>
-            <div class="cc-item">ללא עמלת סליקה</div>
-            <div class="cc-item">ללא עמלת משיכה</div>
+            <div class="cc-item">ללא דמי כרטיס</div>
+            <div class="cc-item">ללא עמלת המרה (סליקה)</div>
           </div>
           <div class="cc-cons">
             <div class="cc-section-title">❌ חסרונות</div>
-            <div class="cc-item">מגבלת משיכה 1,200₪ בקופות</div>
-            <div class="cc-item">לא ניתן לרכוש אונליין</div>
-            <div class="cc-item">לא ניתן לקנות אוטו מחוץ ל־24ש'</div>
+            <div class="cc-item">הגבלת משיכה של בין 1,200$ ל-5,000$ לנסיעה</div>
+            <div class="cc-item">עמלת משיכה 2.5%</div>
           </div>
           <a href="https://www.passportcard.co.il" target="_blank" class="cc-btn">להזמנה ←</a>
         </div>
 
-        <!-- כרטיס 2: ישראכרט Basic -->
+        <!-- כרטיס 2: Laya -->
         <div class="cc-card">
-          <div class="cc-card-header cc-orange">ישראכרט Basic</div>
+          <div class="cc-card-header cc-teal">Laya</div>
           <div class="cc-stats">
-            <div class="cc-stat"><span class="cc-stat-label">💳 דמי כרטיס</span><span class="cc-stat-val green">0₪</span><span style="display:block;font-size:10px;color:#64748B;line-height:1.3;margin-top:2px">בגיהוץ של 1₪+ בחודש, אחרת 12₪/חודש</span></div>
-            <div class="cc-stat"><span class="cc-stat-label">🌍 עמלת סליקה</span><span class="cc-stat-val green">0%</span></div>
-            <div class="cc-stat"><span class="cc-stat-label">🏧 עמלת משיכה</span><span class="cc-stat-val red">3.5%</span></div>
+            <div class="cc-stat"><span class="cc-stat-label">💳 דמי כרטיס</span><span class="cc-stat-val orange">45₪ פעם אחת</span></div>
+            <div class="cc-stat"><span class="cc-stat-label">🌍 עמלת המרה (סליקה)</span><span class="cc-stat-val green">0% + מרווח שער</span></div>
+            <div class="cc-stat"><span class="cc-stat-label">🏧 עמלת משיכה</span><span class="cc-stat-val green">0%</span></div>
           </div>
           <div class="cc-pros">
             <div class="cc-section-title">✅ יתרונות</div>
-            <div class="cc-item">ללא עמלת סליקה</div>
-            <div class="cc-item">0₪ דמי כרטיס (בשימוש חודשי קבוע — גיהוץ של מינימום 1₪ בחודש)</div>
+            <div class="cc-item">ללא עמלת משיכה</div>
+            <div class="cc-item">ללא עמלת המרה (מלבד מרווח שער)</div>
           </div>
           <div class="cc-cons">
             <div class="cc-section-title">❌ חסרונות</div>
-            <div class="cc-item">עמלת משיכה במזומן גבוהה (3.5%)</div>
-            <div class="cc-item">12₪ דמי כרטיס בחודש שבו לא היה שימוש בכרטיס</div>
+            <div class="cc-item">דמי כרטיס 45₪ פעם אחת</div>
+            <div class="cc-item">מרווח שער בהמרה</div>
           </div>
-          <a href="https://share.google/SePnQ9MqPIBcalVFQ" target="_blank" class="cc-btn">להזמנה ←</a>
+          <a href="https://share.google/d2yg1nJ5buPLRMtzg" target="_blank" class="cc-btn">להזמנה ←</a>
         </div>
 
-        <!-- כרטיס 3: ONE ZERO -->
-        <div class="cc-card">
-          <div class="cc-card-header cc-dark">ONE ZERO</div>
-          <div class="cc-stats">
-            <div class="cc-stat"><span class="cc-stat-label">💳 דמי כרטיס</span><span class="cc-stat-val orange">49₪/חודש</span></div>
-            <div class="cc-stat"><span class="cc-stat-label">🌍 עמלת סליקה</span><span class="cc-stat-val green">0%</span></div>
-            <div class="cc-stat"><span class="cc-stat-label">🏧 עמלת משיכה</span><span class="cc-stat-val green">2%</span></div>
-          </div>
-          <div class="cc-pros">
-            <div class="cc-section-title">✅ יתרונות</div>
-            <div class="cc-item">ללא עמלת סליקה</div>
-            <div class="cc-item">עמלת משיכה נמוכה יחסית</div>
-            <div class="cc-item">החזר דמי משמרת חשבון</div>
-          </div>
-          <div class="cc-cons">
-            <div class="cc-section-title">❌ חסרונות</div>
-            <div class="cc-item">דמי כרטיס חודשיים (49₪)</div>
-            <div class="cc-item">אפליקציה חדשה יחסית</div>
-          </div>
-          <a href="https://share.google/J8Isk3DI7aAZChV2L" target="_blank" class="cc-btn">להזמנה ←</a>
-        </div>
-
-        <!-- כרטיס 4: MAX בהצטרפות -->
-        <div class="cc-card">
-          <div class="cc-card-header cc-purple">MAX בהצטרפות</div>
-          <div class="cc-stats">
-            <div class="cc-stat"><span class="cc-stat-label">💳 דמי כרטיס</span><span class="cc-stat-val green">0₪</span></div>
-            <div class="cc-stat"><span class="cc-stat-label">🌍 עמלת סליקה</span><span class="cc-stat-val red">3%</span></div>
-            <div class="cc-stat"><span class="cc-stat-label">🏧 עמלת משיכה</span><span class="cc-stat-val red">3%</span></div>
-          </div>
-          <div class="cc-pros">
-            <div class="cc-section-title">✅ יתרונות</div>
-            <div class="cc-item">ללא דמי כרטיס</div>
-          </div>
-          <div class="cc-cons">
-            <div class="cc-section-title">❌ חסרונות</div>
-            <div class="cc-item">עמלת סליקה גבוהה (3%)</div>
-            <div class="cc-item">עמלת משיכה גבוהה (3%)</div>
-          </div>
-          <a href="#" class="cc-btn" style="opacity:0.5;pointer-events:none">לא מומלץ לטיול</a>
-        </div>
-
-        <!-- כרטיס 5: MAX I Need It -->
+        <!-- כרטיס 3: MAX I Need It -->
         <div class="cc-card">
           <div class="cc-card-header cc-purple">MAX I Need It</div>
           <div class="cc-stats">
             <div class="cc-stat"><span class="cc-stat-label">💳 דמי כרטיס</span><span class="cc-stat-val green">0₪</span></div>
-            <div class="cc-stat"><span class="cc-stat-label">🌍 עמלת סליקה</span><span class="cc-stat-val orange">1%</span></div>
+            <div class="cc-stat"><span class="cc-stat-label">🌍 עמלת המרה (סליקה)</span><span class="cc-stat-val orange">1%</span></div>
             <div class="cc-stat"><span class="cc-stat-label">🏧 עמלת משיכה</span><span class="cc-stat-val red">3%</span></div>
           </div>
           <div class="cc-pros">
             <div class="cc-section-title">✅ יתרונות</div>
             <div class="cc-item">ללא דמי כרטיס</div>
-            <div class="cc-item">עמלת סליקה נמוכה יחסית (1%)</div>
-            <div class="cc-item">עמלת סליקה מוקפאת</div>
+            <div class="cc-item">אין התחייבות</div>
+            <div class="cc-item">עמלת המרת מט"ח נמוכה (1%)</div>
           </div>
           <div class="cc-cons">
             <div class="cc-section-title">❌ חסרונות</div>
             <div class="cc-item">עמלת משיכה גבוהה (3%)</div>
-            <div class="cc-item">הכרטיס מוגבל בשימוש</div>
           </div>
           <a href="https://share.google/V4s5hihSa7GGnGJ2s" target="_blank" class="cc-btn">להזמנה ←</a>
         </div>
 
-        <!-- כרטיס 6: Laya -->
+        <!-- כרטיס 4: לא מומלץ -->
         <div class="cc-card">
-          <div class="cc-card-header cc-teal">Laya</div>
+          <div class="cc-card-header" style="background:#94A3B8;color:#fff">⛔ אשראי לא מומלץ — לדוגמה MAX</div>
           <div class="cc-stats">
-            <div class="cc-stat"><span class="cc-stat-label">💳 דמי כרטיס</span><span class="cc-stat-val orange">45₪ חד פעמי</span></div>
-            <div class="cc-stat"><span class="cc-stat-label">🌍 עמלת סליקה</span><span class="cc-stat-val green">~0%</span></div>
-            <div class="cc-stat"><span class="cc-stat-label">🏧 עמלת משיכה</span><span class="cc-stat-val orange">1%</span></div>
-          </div>
-          <div class="cc-pros">
-            <div class="cc-section-title">✅ יתרונות</div>
-            <div class="cc-item">עמלות עקיפות נמוכות מאוד (~0.9%)</div>
-            <div class="cc-item">ביטוח נסיעות חינם</div>
-            <div class="cc-item">קאשבק</div>
+            <div class="cc-stat"><span class="cc-stat-label">💳 דמי כרטיס</span><span class="cc-stat-val green">0₪</span></div>
+            <div class="cc-stat"><span class="cc-stat-label">🌍 עמלת המרה (סליקה)</span><span class="cc-stat-val red">3%</span></div>
+            <div class="cc-stat"><span class="cc-stat-label">🏧 עמלת משיכה</span><span class="cc-stat-val red">3%</span></div>
           </div>
           <div class="cc-cons">
-            <div class="cc-section-title">❌ חסרונות</div>
-            <div class="cc-item">תשלום חד פעמי בהזמנה (כולל משלוח)</div>
-            <div class="cc-item">עמלות עקיפות נוספות</div>
+            <div class="cc-section-title">❌ למה לא מומלץ</div>
+            <div class="cc-item">עמלת המרה (סליקה) גבוהה — 3% על כל קנייה</div>
+            <div class="cc-item">עמלת משיכה גבוהה — 3%</div>
           </div>
-          <a href="https://share.google/d2yg1nJ5buPLRMtzg" target="_blank" class="cc-btn">להזמנה ←</a>
+          <a href="#" class="cc-btn" style="opacity:0.5;pointer-events:none">לא מומלץ לטיול</a>
         </div>
 
       </div>
       <!-- dots -->
       <div class="slider-nav">
         <button class="slider-nav-btn" onclick="goCC(Math.max(ccIdx-1,0))">›</button>
-        <span class="slider-nav-label" id="cc-label">1 / 6</span>
-        <button class="slider-nav-btn" onclick="goCC(Math.min(ccIdx+1,5))">‹</button>
+        <span class="slider-nav-label" id="cc-label">1 / 4</span>
+        <button class="slider-nav-btn" onclick="goCC(Math.min(ccIdx+1,3))">‹</button>
       </div>
     </div>
 
@@ -1095,12 +1046,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="vcalc">
         <div class="vcalc-row">
-          <label>🛂 הדרכון שלי<select id="vcalc-pass" onchange="vcalcRun()"><option value="il">🇮🇱 ישראלי</option><option value="eu">🇪🇺 אירופאי</option><option value="us">🇺🇸 אמריקאי</option></select></label>
+          <label>🛂 הדרכון שלי<select id="vcalc-pass" onchange="document.getElementById('visa-wrap').dataset.passport=this.value;vcalcRun()"><option value="il">🇮🇱 ישראלי</option><option value="eu">🇪🇺 אירופאי</option><option value="us">🇺🇸 אמריקאי</option></select></label>
           <label>✈️ לאן טסים<select id="vcalc-dest" onchange="vcalcRun()"><option value="">בחרו יעד...</option></select></label>
         </div>
         <div class="vcalc-result" id="vcalc-result" style="display:none"></div>
       </div>
-      <details class="vall"><summary>📋 הצג את כל היעדים בטבלה</summary>
+      <div class="vregions-title">📋 או פתחו את כל המדינות לפי אזור:</div>
+      <div class="vregions">
+        <button type="button" class="vreg" onclick="vShowRegion(this,[1,2])">🌎 דרום ומרכז אמריקה <span class="vreg-arr">▾</span></button>
+        <button type="button" class="vreg" onclick="vShowRegion(this,[0])">🌏 המזרח <span class="vreg-arr">▾</span></button>
+        <button type="button" class="vreg" onclick="vShowRegion(this,[3])">🌍 אפריקה <span class="vreg-arr">▾</span></button>
+        <button type="button" class="vreg" onclick="vShowRegion(this,[5])">🦘 אוסטרליה וניו זילנד <span class="vreg-arr">▾</span></button>
+        <button type="button" class="vreg" onclick="vShowRegion(this,[4])">🇪🇺 אירופה <span class="vreg-arr">▾</span></button>
+      </div>
+      <div id="vall-wrap" style="display:none">
 
       <div class="visa-wrap" id="visa-wrap" data-passport="il">
         <div class="visa-passport-tabs">
@@ -1393,7 +1352,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <p class="visa-note">✅ ללא ויזה &nbsp;|&nbsp; 🟡 e-Visa / אישור אלקטרוני / ויזה בכניסה &nbsp;|&nbsp; 🔴 ויזה נדרשת מראש. המידע להכוונה בלבד.</p>
       </div>
-      </details>
+      </div>
     </div>
     <div class="step-check-row">
       <input type="checkbox" id="chk6" onchange="markDone(this,6)">
@@ -1619,11 +1578,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="gear-panel active" id="gear-gear">
         <ul class="gear-list">
-          <li><span class="gi">🎒</span><span>מוצ'ילה</span></li>
-          <li><span class="gi">🎽</span><span>תיק יום</span></li>
-          <li><span class="gi">📦</span><span>ארגוניות (packing cubes)</span></li>
+          <li><span class="gi">🎒</span><span><b>מוצ'ילה</b> <span class="gear-imp">חשוב</span></span></li>
+          <li><span class="gi">🎽</span><span><b>תיק יום</b> <span class="gear-imp">חשוב</span></span></li>
+          <li><span class="gi">📦</span><span><b>ארגוניות (packing cubes)</b> <span class="gear-imp">חשוב</span></span></li>
           <li><span class="gi">🧢</span><span>כובע</span></li>
-          <li><span class="gi">🔒</span><span>מנעול + כבל נעילה</span></li>
+          <li><span class="gi">🔒</span><span><b>מנעול + כבל נעילה</b> <span class="gear-imp">חשוב</span></span></li>
           <li><span class="gi">👜</span><span>פאוץ (לכסף ומסמכים)</span></li>
           <li><span class="gi">💧</span><span>שקית נגד מים</span></li>
           <li><span class="gi">🛏️</span><span>כרית נסיעות</span></li>
@@ -1634,7 +1593,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <ul class="gear-list">
           <li><span class="gi">🧳</span><span>תיק רחצה</span></li>
           <li><span class="gi">🪥</span><span>מברשת שיניים + כיסוי מברשת</span></li>
-          <li><span class="gi">👕</span><span>שק כביסה רשת</span></li>
+          <li><span class="gi">👕</span><span><b>שק כביסה רשת</b> <span class="gear-imp">חשוב</span></span></li>
           <li><span class="gi">💧</span><span>LifeStraw — בקבוק מסנן מים</span></li>
           <li><span class="gi">🛌</span><span>ליינר (sleeping bag liner)</span></li>
           <li><span class="gi">🪤</span><span>פינצטה</span></li>
@@ -1649,9 +1608,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="gear-panel" id="gear-electronics">
         <ul class="gear-list">
-          <li><span class="gi">🔋</span><span>מטען נייד (powerbank)</span></li>
-          <li><span class="gi">🔌</span><span>מתאם אוניברסלי לשקעים</span></li>
-          <li><span class="gi">📱</span><span>מטען לטלפון + כבל</span></li>
+          <li><span class="gi">🔋</span><span><b>מטען נייד (powerbank)</b> <span class="gear-imp">חשוב</span></span></li>
+          <li><span class="gi">🔌</span><span><b>מתאם אוניברסלי לשקעים</b> <span class="gear-imp">חשוב</span></span></li>
+          <li><span class="gi">📱</span><span><b>מטען לטלפון + כבל</b> <span class="gear-imp">חשוב</span></span></li>
           <li><span class="gi">🎧</span><span>אוזניות</span></li>
           <li><span class="gi">🔦</span><span>פנס ראש</span></li>
           <li><span class="gi">📍</span><span>AirTag (לתוך המוצ'ילה)</span></li>
@@ -1661,14 +1620,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="gear-panel" id="gear-clothing">
         <ul class="gear-list">
-          <li><span class="gi">👟</span><span>נעלי טיולים</span></li>
-          <li><span class="gi">🩴</span><span>סנדלי שורש / כפכפים</span></li>
+          <li><span class="gi">👟</span><span><b>נעלי טיולים</b> <span class="gear-imp">חשוב</span></span></li>
+          <li><span class="gi">🩴</span><span><b>סנדלי שורש / כפכפים</b> <span class="gear-imp">חשוב</span></span></li>
           <li><span class="gi">👠</span><span>נעלי יומיום (עדיפות לנעל שתתאים ליציאה וספורט)</span></li>
           <li><span class="gi">👕</span><span>6 חולצות קצרות</span></li>
           <li><span class="gi">🏃</span><span>2 חולצות טיולים (dryfit)</span></li>
           <li><span class="gi">👖</span><span>מכנס ארוך</span></li>
           <li><span class="gi">🩳</span><span>ג'ינס קצר</span></li>
-          <li><span class="gi">🥾</span><span>2 מכנסי טיולים</span></li>
+          <li><span class="gi">🥾</span><span><b>2 מכנסי טיולים</b> <span class="gear-imp">חשוב</span></span></li>
           <li><span class="gi">🩱</span><span>בגד ים</span></li>
           <li><span class="gi">🧦</span><span>6 גרביים רגילות + 3 גרבי טיולים</span></li>
           <li><span class="gi">🩲</span><span>10 תחתונים</span></li>
@@ -1694,28 +1653,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gear-panel" id="gear-meds">
         <ul class="gear-list">
           <li><span class="gi">💊</span><span>כדורי גובה</span></li>
-          <li><span class="gi">💊</span><span>אקמול</span></li>
+          <li><span class="gi">💊</span><span><b>אקמול</b> <span class="gear-imp">חשוב</span></span></li>
           <li><span class="gi">💊</span><span>קל בטן</span></li>
           <li><span class="gi">💊</span><span>קל גרון</span></li>
           <li><span class="gi">🧴</span><span>וזלין</span></li>
           <li><span class="gi">💊</span><span>אדוויל</span></li>
           <li><span class="gi">💊</span><span>כדורי מלריה (לפי יעד)</span></li>
-          <li><span class="gi">🩹</span><span>ערכת עזרה ראשונה (פלסטרים, פולידין וכו')</span></li>
-          <li><span class="gi">🏥</span><span>תרופות בהמלצת מרפאת מטיילים מור</span></li>
+          <li><span class="gi">🩹</span><span><b>ערכת עזרה ראשונה (פלסטרים, פולידין וכו')</b> <span class="gear-imp">חשוב</span></span></li>
+          <li><span class="gi">🏥</span><span><b>תרופות בהמלצת מרפאת מטיילים מור</b> <span class="gear-imp">חשוב</span></span></li>
         </ul>
       </div>
 
       <div class="gear-panel" id="gear-docs">
         <ul class="gear-list">
-          <li><span class="gi">🛂</span><span>דרכון</span></li>
-          <li><span class="gi">🛡️</span><span>ביטוח נסיעות</span></li>
-          <li><span class="gi">📋</span><span>ויזה (אם נדרשת)</span></li>
-          <li><span class="gi">💳</span><span>2 כרטיסי אשראי</span></li>
-          <li><span class="gi">🪪</span><span>רישיון נהיגה בינלאומי</span></li>
-          <li><span class="gi">💉</span><span>פנקס חיסונים</span></li>
-          <li><span class="gi">🤿</span><span>רישיון צלילה (אם רלוונטי)</span></li>
-          <li><span class="gi">🎫</span><span>כרטיס טיסה</span></li>
-          <li><span class="gi">☁️</span><span>צילומים של הכל בגוגל דרייב — שלחו עותק להורים/חברים בארץ</span></li>
+          <li><span class="gi">🛂</span><span><b>דרכון</b> <span class="gear-imp">חשוב</span></span></li>
+          <li><span class="gi">🛡️</span><span><b>ביטוח נסיעות</b> <span class="gear-imp">חשוב</span></span></li>
+          <li><span class="gi">📋</span><span><b>ויזה (אם נדרשת)</b> <span class="gear-imp">חשוב</span></span></li>
+          <li><span class="gi">💳</span><span><b>2 כרטיסי אשראי</b> <span class="gear-imp">חשוב</span></span></li>
+          <li><span class="gi">🪪</span><span><b>רישיון נהיגה בינלאומי</b> <span class="gear-imp">חשוב</span></span></li>
+          <li><span class="gi">💉</span><span><b>פנקס חיסונים</b> <span class="gear-imp">חשוב</span></span></li>
+          <li><span class="gi">🤿</span><span><b>רישיון צלילה (אם רלוונטי)</b> <span class="gear-imp">חשוב</span></span></li>
+          <li><span class="gi">🎫</span><span><b>כרטיס טיסה</b> <span class="gear-imp">חשוב</span></span></li>
+          <li><span class="gi">☁️</span><span><b>צילומים של הכל בגוגל דרייב — שלחו עותק להורים/חברים בארץ</b> <span class="gear-imp">חשוב</span></span></li>
         </ul>
       </div>
     </div>
@@ -2362,7 +2321,7 @@ var budgetSliderObj = makeSlider('budget-slider', 2, 'budget-label');
 var budgetIdx = 0;
 window.goSlide = function(i){ budgetIdx = i; budgetSliderObj.go(i); };
 
-var ccSliderObj = makeSlider('cc-slider', 6, 'cc-label');
+var ccSliderObj = makeSlider('cc-slider', 4, 'cc-label');
 var ccIdx = 0;
 window.goCC = function(i){ ccIdx = i; ccSliderObj.go(i); };
 
@@ -2552,6 +2511,14 @@ window.showGear = function(cat) {
     sel.appendChild(g);
   });
 })();
+function vShowRegion(btn,idx){
+  var w=document.getElementById("vall-wrap"), on=btn.classList.contains("on");
+  document.querySelectorAll(".vreg").forEach(function(b){b.classList.remove("on");});
+  var slides=document.querySelectorAll("#visa-slider .visa-slide");
+  slides.forEach(function(s){s.classList.remove("show");});
+  if(on){w.style.display="none";return;}
+  btn.classList.add("on"); idx.forEach(function(i){slides[i].classList.add("show");}); w.style.display="block";
+}
 function vcalcLink(d,row){
   var reg=row.closest(".visa-slide").querySelector(".visa-slide-title").textContent, u, n;
   if(d.indexOf("ארה\"ב")===0){u="https://esta-center.co.il/";n="הגשת ESTA / eTA";}
