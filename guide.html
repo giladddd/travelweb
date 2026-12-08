@@ -454,6 +454,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </button>
       <div id="ins-explain" style="display:none;padding:12px 14px;font-size:13px;color:#374151;line-height:1.6;text-align:right">
         הסוכנים מקבלים את העמלות ישירות מחברות הביטוח, ועובדים עם כל החברות — כך שהמחיר זהה לחלוטין לעשות דרך סוכן או לבד באינטרנט. אתם מקבלים סוכן אישי, התאמה מלאה לסוג הטיול שלכם וזמינות 24/7 — בלי לשלם שקל יותר.
+        <div style="margin-top:8px;color:#64748B;font-style:italic">(הסוכן שלי הציל אותי כשחברת הביטוח לא הייתה זמינה. השתמשתי בביטוח כמה פעמים בטיול — ולכן אני מאוד ממליץ על זה 🙏)</div>
       </div>
     </div>
 
@@ -530,8 +531,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <input id="lead-phone" type="tel" inputmode="numeric" maxlength="8" placeholder="1234567" style="flex:1;min-width:0;padding:12px;border:1.5px solid #CBD5E1;border-radius:10px;font-size:16px;font-family:inherit;letter-spacing:1px">
     </div>
     <div id="lead-error" style="display:none;color:#EF4444;font-size:13px;margin-bottom:8px">נא להזין מספר נייד תקין — 7 ספרות אחרי הקידומת</div>
+    <label style="display:flex;align-items:flex-start;gap:8px;text-align:right;font-size:13px;color:#334155;margin:4px 0 12px;cursor:pointer;line-height:1.5"><input id="lead-terms" type="checkbox" style="width:18px;height:18px;flex:0 0 18px;margin-top:1px;accent-color:#F97316;cursor:pointer"><span>אני מאשר/ת את <a href="terms.html" target="_blank" style="color:#F97316;font-weight:700">תנאי השימוש</a> — <b>בלי ספאם ובלי חפירות</b> 🙂</span></label>
+    <div id="lead-terms-error" style="display:none;color:#EF4444;font-size:13px;margin:-6px 0 8px">יש לסמן את תיבת האישור</div>
     <button id="lead-submit" onclick="submitLead()" style="width:100%;background:#F97316;color:#fff;border:none;border-radius:50px;padding:13px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit">🔓 פתחו לי את המדריך</button>
-    <div style="font-size:11px;color:#94A3B8;margin-top:10px">לא נשלח ספאם. אפשר לבקש הסרה בכל עת.</div>
   </div>
 </div>
 <script>
@@ -545,6 +547,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     var digits = document.getElementById('lead-phone').value.replace(/\D/g,'');
     var bad = digits.length !== 7 || /^(\d)\1+$/.test(digits) || '01234567890'.indexOf(digits) >= 0 || '98765432109'.indexOf(digits) >= 0;
     if (bad) { document.getElementById('lead-error').style.display='block'; return; }
+    document.getElementById('lead-error').style.display='none';
+    if (!document.getElementById('lead-terms').checked) { document.getElementById('lead-terms-error').style.display='block'; return; }
+    document.getElementById('lead-terms-error').style.display='none';
     var phone = document.getElementById('lead-prefix').value + digits;
     try {
       fetch(LEAD_URL, { method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({ type:'lead', phone: phone, source:'המדריך המלא' }) }).catch(function(){});
@@ -1825,7 +1830,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="lock-overlay">
       <div style="font-size:36px">🔒</div>
       <div style="background:#DCFCE7;color:#15803D;font-size:14px;font-weight:800;padding:6px 14px;border-radius:50px;text-align:center">✈️ חוסך בין 1,000 ל-2,000 ש"ח בטיול</div>
-      <div style="font-size:15px;font-weight:700;color:#0F172B;text-align:center">בונוס סודי<br>ללקוחות ומבוטחים</div>
+      <div style="font-size:15px;font-weight:800;color:#0F172B;text-align:center;line-height:1.5">נפתח בחינם למי שעושה ביטוח דרכנו<br><span style="font-size:13px;font-weight:600;color:#475569">סוכן אישי ללא תוספת עלות · כל החברות · שירות 24/7<br>או ללקוחות המטייל החכם</span><br><span style="font-size:12px;font-weight:500;color:#64748B">(הסוכן מקבל עמלה מחברות הביטוח — לכם זה לא עולה שקל נוסף, ואתם מקבלים שירות VIP בחינם)</span></div>
       <button onclick="openUpgradeGate()" style="background:#F97316;color:white;border:none;border-radius:8px;padding:8px 18px;font-size:13px;font-weight:700;margin-top:4px;cursor:pointer;font-family:inherit">לפתיחת המדריך המורחב ללקוחות</button>
     </div>
     <div class="step-header">
@@ -1850,7 +1855,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="lock-overlay">
       <div style="font-size:36px">🔒</div>
       <div style="background:#DCFCE7;color:#15803D;font-size:14px;font-weight:800;padding:6px 14px;border-radius:50px;text-align:center">🏨 חוסך בין 500 ל-1,000 ש"ח בטיול</div>
-      <div style="font-size:15px;font-weight:700;color:#0F172B;text-align:center">בונוס סודי<br>ללקוחות ומבוטחים</div>
+      <div style="font-size:15px;font-weight:800;color:#0F172B;text-align:center;line-height:1.5">נפתח בחינם למי שעושה ביטוח דרכנו<br><span style="font-size:13px;font-weight:600;color:#475569">סוכן אישי ללא תוספת עלות · כל החברות · שירות 24/7<br>או ללקוחות המטייל החכם</span><br><span style="font-size:12px;font-weight:500;color:#64748B">(הסוכן מקבל עמלה מחברות הביטוח — לכם זה לא עולה שקל נוסף, ואתם מקבלים שירות VIP בחינם)</span></div>
       <button onclick="openUpgradeGate()" style="background:#F97316;color:white;border:none;border-radius:8px;padding:8px 18px;font-size:13px;font-weight:700;margin-top:4px;cursor:pointer;font-family:inherit">לפתיחת המדריך המורחב ללקוחות</button>
     </div>
     <div class="step-header">
@@ -1875,7 +1880,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="lock-overlay">
       <div style="font-size:36px">🔒</div>
       <div style="background:#DCFCE7;color:#15803D;font-size:14px;font-weight:800;padding:6px 14px;border-radius:50px;text-align:center">🤝 חוסך בין 2,000 ל-3,000 ש"ח בטיול</div>
-      <div style="font-size:15px;font-weight:700;color:#0F172B;text-align:center">בונוס סודי<br>ללקוחות ומבוטחים</div>
+      <div style="font-size:15px;font-weight:800;color:#0F172B;text-align:center;line-height:1.5">נפתח בחינם למי שעושה ביטוח דרכנו<br><span style="font-size:13px;font-weight:600;color:#475569">סוכן אישי ללא תוספת עלות · כל החברות · שירות 24/7<br>או ללקוחות המטייל החכם</span><br><span style="font-size:12px;font-weight:500;color:#64748B">(הסוכן מקבל עמלה מחברות הביטוח — לכם זה לא עולה שקל נוסף, ואתם מקבלים שירות VIP בחינם)</span></div>
       <button onclick="openUpgradeGate()" style="background:#F97316;color:white;border:none;border-radius:8px;padding:8px 18px;font-size:13px;font-weight:700;margin-top:4px;cursor:pointer;font-family:inherit">לפתיחת המדריך המורחב ללקוחות</button>
     </div>
     <div class="step-header">
@@ -1943,7 +1948,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="lock-overlay">
       <div style="font-size:36px">🔒</div>
       <div style="background:#DCFCE7;color:#15803D;font-size:14px;font-weight:800;padding:6px 14px;border-radius:50px;text-align:center">🎯 הופך את הטיול הגדול מטיול — למסע</div>
-      <div style="font-size:15px;font-weight:700;color:#0F172B;text-align:center">בונוס סודי<br>ללקוחות ומבוטחים</div>
+      <div style="font-size:15px;font-weight:800;color:#0F172B;text-align:center;line-height:1.5">נפתח בחינם למי שעושה ביטוח דרכנו<br><span style="font-size:13px;font-weight:600;color:#475569">סוכן אישי ללא תוספת עלות · כל החברות · שירות 24/7<br>או ללקוחות המטייל החכם</span><br><span style="font-size:12px;font-weight:500;color:#64748B">(הסוכן מקבל עמלה מחברות הביטוח — לכם זה לא עולה שקל נוסף, ואתם מקבלים שירות VIP בחינם)</span></div>
       <button onclick="openUpgradeGate()" style="background:#F97316;color:white;border:none;border-radius:8px;padding:8px 18px;font-size:13px;font-weight:700;margin-top:4px;cursor:pointer;font-family:inherit">לפתיחת המדריך המורחב ללקוחות</button>
     </div>
     <div class="step-header">
@@ -2122,7 +2127,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="lock-overlay">
       <div style="font-size:36px">🔒</div>
       <div style="background:#DCFCE7;color:#15803D;font-size:14px;font-weight:800;padding:6px 14px;border-radius:50px;text-align:center">✅ לוודא שלא פספסתם כלום</div>
-      <div style="font-size:15px;font-weight:700;color:#0F172B;text-align:center">בונוס סודי<br>ללקוחות ומבוטחים</div>
+      <div style="font-size:15px;font-weight:800;color:#0F172B;text-align:center;line-height:1.5">נפתח בחינם למי שעושה ביטוח דרכנו<br><span style="font-size:13px;font-weight:600;color:#475569">סוכן אישי ללא תוספת עלות · כל החברות · שירות 24/7<br>או ללקוחות המטייל החכם</span><br><span style="font-size:12px;font-weight:500;color:#64748B">(הסוכן מקבל עמלה מחברות הביטוח — לכם זה לא עולה שקל נוסף, ואתם מקבלים שירות VIP בחינם)</span></div>
       <button onclick="openUpgradeGate()" style="background:#F97316;color:white;border:none;border-radius:8px;padding:8px 18px;font-size:13px;font-weight:700;margin-top:4px;cursor:pointer;font-family:inherit">לפתיחת המדריך המורחב ללקוחות</button>
     </div>
     <div class="step-header">
