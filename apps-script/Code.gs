@@ -58,6 +58,11 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     var data = JSON.parse(e.postData.contents);
+    if (data.type === 'lead') {
+      handleLead(data);
+      return ContentService.createTextOutput(JSON.stringify({success: true}))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
     data.orderId = generateId();
     data.reminder = registerReminder(data);
     writeOrder(data);
@@ -72,6 +77,25 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/* ===================== לידים מהמדריך המלא ===================== */
+
+function handleLead(d) {
+  var phone = String(d.phone || '').replace(/[^\d]/g, '');
+  if (!/^05\d{8}$/.test(phone)) return;
+  var when = Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm');
+  var sheet = getOrCreateSheet(SpreadsheetApp.openById(SHEET_ID), 'לידים', ['תאריך', 'טלפון', 'מקור']);
+  sheet.appendRow([when, "'" + phone, d.source || 'המדריך המלא']);
+  var wa = 'https://wa.me/972' + phone.slice(1);
+  MailApp.sendEmail({
+    to: NOTIFY_EMAIL,
+    subject: '📞 ליד חדש מהמדריך המלא — ' + phone,
+    htmlBody: '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px">' +
+      '<h2 style="color:#F97316;margin:0 0 10px">📞 ליד חדש מהמדריך המלא</h2>' +
+      '<p><b>טלפון:</b> ' + phone + '</p><p><b>מתי:</b> ' + when + '</p>' +
+      '<p><a href="' + wa + '" style="background:#25D366;color:#fff;padding:10px 18px;border-radius:50px;text-decoration:none;font-weight:bold">לשליחת וואטסאפ ←</a></p></div>'
+  });
 }
 
 /* ===================== הפסקת תזכורות (הקישור במייל) ===================== */
