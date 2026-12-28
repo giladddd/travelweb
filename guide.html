@@ -503,6 +503,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     document.getElementById('guide-code-input').style.borderColor = '';
     showGate();
   };
+  window.unlockWithCode = function(val){
+    if(!VALID_CODES[val]) return false;
+    localStorage.setItem(STORAGE_KEY, val);
+    applyAccess(VALID_CODES[val]);
+    return true;
+  };
   window.checkGuideCode = function(){
     var val = document.getElementById('guide-code-input').value.trim();
     if(VALID_CODES[val]){
@@ -534,6 +540,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <label style="display:flex;align-items:flex-start;gap:8px;text-align:right;font-size:13px;color:#334155;margin:4px 0 12px;cursor:pointer;line-height:1.5"><input id="lead-terms" type="checkbox" style="width:18px;height:18px;flex:0 0 18px;margin-top:1px;accent-color:#F97316;cursor:pointer"><span>אני מאשר/ת את <a href="terms.html" target="_blank" style="color:#F97316;font-weight:700">תנאי השימוש</a> — <b>בלי ספאם ובלי חפירות</b> 🙂</span></label>
     <div id="lead-terms-error" style="display:none;color:#EF4444;font-size:13px;margin:-6px 0 8px">יש לסמן את תיבת האישור</div>
     <button id="lead-submit" onclick="submitLead()" style="width:100%;background:#F97316;color:#fff;border:none;border-radius:50px;padding:13px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit">🔓 פתחו לי את המדריך</button>
+    <div style="position:relative;text-align:center;margin:16px 0 12px"><hr style="border:none;border-top:1px solid #E2E8F0"><span style="position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#fff;padding:0 10px;font-size:12px;color:#94A3B8">או</span></div>
+    <div style="font-size:13px;font-weight:700;color:#0F172B;margin-bottom:8px">כבר לקוחות שלנו? הכניסו את הקוד:</div>
+    <div style="display:flex;gap:8px;direction:ltr">
+      <input id="lead-code" type="tel" inputmode="numeric" placeholder="קוד גישה" onkeydown="if(event.key==='Enter') submitLeadCode()" style="flex:1;min-width:0;padding:11px;border:1.5px solid #CBD5E1;border-radius:10px;font-size:16px;font-family:inherit;text-align:center">
+      <button onclick="submitLeadCode()" style="flex:0 0 auto;background:#0F172B;color:#fff;border:none;border-radius:10px;padding:0 16px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit">כניסה</button>
+    </div>
+    <div id="lead-code-error" style="display:none;color:#EF4444;font-size:13px;margin-top:6px">קוד שגוי — נסו שוב</div>
   </div>
 </div>
 <script>
@@ -543,6 +556,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   try { if (localStorage.getItem(LEAD_KEY)) document.body.classList.add('guide-lead'); } catch(e) {}
   window.openLeadGate = function(){ document.getElementById('lead-error').style.display='none'; document.getElementById('lead-gate').style.display='flex'; setTimeout(function(){ document.getElementById('lead-phone').focus(); }, 50); };
   window.closeLeadGate = function(){ document.getElementById('lead-gate').style.display='none'; };
+  window.submitLeadCode = function(){
+    var v = document.getElementById('lead-code').value.trim();
+    if (window.unlockWithCode && unlockWithCode(v)) { closeLeadGate(); }
+    else { document.getElementById('lead-code-error').style.display='block'; }
+  };
   window.submitLead = function(){
     var digits = document.getElementById('lead-phone').value.replace(/\D/g,'');
     var bad = digits.length !== 7 || /^(\d)\1+$/.test(digits) || '01234567890'.indexOf(digits) >= 0 || '98765432109'.indexOf(digits) >= 0;
